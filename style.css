@@ -1,0 +1,22 @@
+/* Configurações Gerais */
+body {
+  background: #f8f9fa; /* Fundo cinza claro para conforto visual */
+  font-family: Arial, sans-serif; /* Uma fonte limpa */
+}
+
+/* Espaçamento entre o Menu e o Conteúdo */
+.navbar {
+  margin-bottom: 20px; /* Cria um respiro entre o topo e o resto do site */
+}
+
+/* Estilo extra para os links do menu do Edu */
+.link-menu {
+  text-decoration: none; 
+  font-weight: 500;
+  color: white;
+}
+
+.link-menu:hover {
+  text-decoration: underline; /* Adiciona um traço quando passa o mouse */
+}
+

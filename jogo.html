@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jogo - Site do Edu</title>
+    <link rel="stylesheet" href="style.css">     
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { background-color: #f8f9fa; }
+        .link-menu { text-decoration: none; font-weight: 500; color: white; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-primary shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Site do Edu</a>
+        
+        <div class="d-flex gap-3">
+                <a href="index.html" class="link-menu">Início</a> 
+                <a href="calculadora.html" class="link-menu">Calculadora</a> 
+                <a href="temperatura.html" class="link-menu">Conversor</a> 
+                <a href="jogo.html" class="link-menu">Jogo</a>
+                <a href="tarefas.html" class="link-menu">Tarefas</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-5">
+    <div class="card shadow-sm p-4">
+        <h2 class="mb-4">Jogo de Adivinhação</h2>
+
+        <p class="text-secondary">Pensei em um número entre <strong>1 e 10</strong>. Você consegue acertar?</p>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <input id="palpite" type="number" class="form-control form-control-lg" placeholder="Seu palpite">
+            </div>
+            <div class="col-md-6 d-flex">
+                <button class="btn btn-warning w-100 fw-bold" onclick="jogar()">Tentar Sorte</button>
+            </div>
+        </div>
+
+        <div class="alert alert-info mt-4" id="msg">
+            Aguardando seu palpite...
+        </div>
+    </div>
+</div>
+
+<script>
+// GERADOR DO NÚMERO: Criamos o número secreto ao carregar a página
+// Math.random gera entre 0 e 1, multiplicamos por 10 e arredondamos para baixo
+const segredo = Math.floor(Math.random() * 10) + 1;
+
+function jogar() {
+    // 1. Entrada: Pegamos o valor do input e convertemos para Inteiro
+    const palpiteUsuario = parseInt(document.getElementById('palpite').value);
+    const campoMensagem = document.getElementById('msg');
+
+    // 2. Validação: Verifica se o campo está vazio ou não é um número
+    if (isNaN(palpiteUsuario)) {
+        campoMensagem.textContent = 'Por favor, digite um número antes de tentar.';
+        return;
+    }
+
+    // 3. Processamento (Estrutura de Decisão)
+    if (palpiteUsuario === segredo) {
+        // Se acertou: muda o texto e a cor do alerta para verde (success)
+        campoMensagem.innerHTML = '<strong>🎉 Parabéns!</strong> Você acertou o número secreto!';
+        campoMensagem.className = 'alert alert-success mt-4';
+    } else {
+        // Se errou: avisa o erro e mantém em azul ou muda para vermelho se preferir
+        campoMensagem.textContent = 'Você errou! Tente outro número.';
+        campoMensagem.className = 'alert alert-danger mt-4';
+    }
+
+    // 4. Limpeza: Limpa o campo e foca nele de novo para facilitar nova tentativa
+    document.getElementById('palpite').value = '';
+    document.getElementById('palpite').focus();
+}
+</script>
+
+</body>
+</html>
